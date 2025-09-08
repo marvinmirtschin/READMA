@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+/build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+
+# Local config
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+
+# Log/temporary
+*.log
+*.tmp
+
+
+# Android
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
+
+
+# Keystore
+*.jks
+*.keystore
+
+
+# Misc
+*.orig
+*.rej
+
+
+# Kotlin/Java
+out/

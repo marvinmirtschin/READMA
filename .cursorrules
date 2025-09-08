@@ -1,0 +1,63 @@
+# Cursor rules for Android Manga Reader project
+
+# General coding style
+- When generating code, always use Kotlin, not Java.
+- Target Android minSdk 26 (Android 8.0) or higher, compileSdk latest stable.
+- Prefer Jetpack Compose (Material 3) for all UI. Do not generate XML layouts.
+- Follow MVVM with ViewModel, Repository, and UseCase layers.
+- Use Kotlin coroutines + Flow for async and reactive data.
+- Use dependency injection with Hilt.
+
+# UI / Compose
+- Use Material3 components (Scaffold, NavigationDrawer, LazyColumn, LazyVerticalGrid).
+- For images, use `coil-compose`.
+- For zooming in reader pages, use `Modifier.transformable` (from androidx.compose.foundation.gestures).
+- Navigation: use `Navigation Compose` with a single-activity architecture.
+
+# Data & Storage
+- Use Room for local database (Manga, Chapter, ReadingProgress, etc.).
+- Use DataStore (Preferences) for settings.
+- Persist downloads in app-specific storage (`/Android/data/...`).
+- Store chapters as CBZ archives with WebP/AVIF images inside.
+- For caching and image loading, always use Coil.
+
+# Background work
+- Use WorkManager for downloads, syncing, cleanup, and compression jobs.
+- Downloads should respect network constraints (Wi-Fi only if enabled).
+- Long-running downloads should run in a Foreground Service if triggered manually.
+
+# Networking & Sources
+- Use OkHttp and Jsoup for scraping sources.
+- Wrap each manga source in a Source interface with search, getManga, getChapters, getPages.
+- Keep source code modular, so broken sources can be updated separately.
+
+# State & Tracking
+- Track reading progress in DB (progress float, completed flag).
+- Mark chapters as new if added after first indexing.
+- Ensure read/current state can be reset from UI.
+
+# Smart Features
+- Implement Smart Download (N chapters ahead, Wi-Fi only).
+- Implement Smart Cleaning (delete older read chapters once K ahead).
+- Compression: default to WebP/AVIF at download time; archive in CBZ.
+
+# Project structure
+- packages:
+  - `ui` (Compose screens, components)
+  - `viewmodel` (state & logic per screen)
+  - `data` (repositories, DAOs, Room entities)
+  - `domain` (use cases)
+  - `worker` (WorkManager jobs)
+  - `di` (Hilt modules)
+  - `source` (scraping/parsers for manga sites)
+
+# Tests
+- Use JUnit5 + MockK for unit tests.
+- Use Robolectric/Compose testing for UI.
+- Generate tests alongside main code where useful.
+
+# Do not
+- Do not use XML layouts or legacy Fragments.
+- Do not block the UI thread (no runBlocking in Composables).
+- Do not hardcode strings; use string resources.
+- Do not store large images uncompressed in DB.
